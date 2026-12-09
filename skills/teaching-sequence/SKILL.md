@@ -94,7 +94,7 @@ sequence that says why it's short.
 
 On slides: item alone and large, decision rule visible for the first two or
 three then removed, thumbs up/down or finger vote. Pattern `NPPPN CATEGORICAL`
-in `templates/slide-patterns.pptx`.
+in `templates/slide-patterns.pptx` (bundled with `deck-build`).
 
 ## Transformation atoms → continuous conversion
 
@@ -123,6 +123,15 @@ the changed characters.
 seconds, then point and say the result — *"because 2x plus 5x is 7x"*.
 Explanation delivered before students have seen the change competes with it.
 
+**Size the run by what each item adds.** For a simple operation with a
+small change, three or four items are needed; one is never enough to
+secure it. Beyond that, every extra item must change something that changes
+the method or the answer — a negative coefficient, the unknown on the right
+(`32 = 6x − 4`), the constant written first, a decimal. Items that differ
+only in their numbers are drilling. Once the class has shown it has the
+idea, they waste slides. Write against each item the feature it changes. An
+item with nothing to write against it gets cut.
+
 ## Fact atoms
 
 Three short moves:
@@ -131,7 +140,10 @@ Three short moves:
   use.
 - **Repeat back** — the class says it, then an individual, then in a form that
   needs the fact rather than the words: "Simultaneous means…?" and "What word
-  means together?"
+  means together?" **Only for formulas, definitions and facts students must
+  remember.** A procedural instruction ("given y, the rule equals the
+  y-value") is a step in a routine, not a fact. Teach it as an I do; a
+  repeat-back of it makes no sense to the class.
 - **Expansion** — for a generalisable fact, cases where it applies and cases
   where it doesn't. For a specific fact, put it in the next three starters
   rather than drilling it now.
@@ -201,6 +213,11 @@ Where the atom needs words, write them in one of the two forms from
 
 Keep it short. The examples are doing the teaching; every sentence competes.
 
+For a cognitive routine's worked example — the I do where the atoms are put
+together — hand the full narration to `explanation-script`, which writes the
+numbered, faultless script (fixed vocabulary, reveal order, repeat-back checks,
+wrong-answer table) that `deck-build` puts in the speaker notes.
+
 ## Checks for understanding
 
 For each atom marked *Check*, and at the testing stage of each taught atom,
@@ -223,8 +240,17 @@ finger vote for a small option set, thumbs up/down for categorical yes/no,
 repeat back for facts, turn and talk with a specific question when you want
 reasoning. A finger vote on a question needing working tells you nothing.
 
-**Size a check at one standard question plus one Spicy, and specify two
-backups.** Not a set of five. Five questions means the fastest student is done
+**Never use a test question as a teaching example.** The terminal questions
+in the atomisation are what the lesson aims at. Every example, check and
+practice item uses a different context and different numbers, so the lesson
+teaches the skill rather than rehearsing the paper.
+
+**Size a check at one standard question, and specify two backups.** Add a
+Spicy only where the time gap between the fastest and slowest students is
+large (a long substitution, a multi-step item). A ten-second one-step check
+gets none. Where a Spicy is warranted, it must stretch the strongest
+students — constructing an equation with a given solution, working
+backwards, a fraction input — not the same question with a negative number. Not a set of five. Five questions means the fastest student is done
 in forty seconds and the slowest in four minutes, and you spend the difference
 losing the room; one question puts everyone on the same beat. The backups exist
 for the case where the class gets the first one wrong — `deck-build` hides them
@@ -351,4 +377,3 @@ numbers change — but it is the teacher's call, not yours.
 
 `deck-build` renders this to slides. `practice-select` chooses what students do
 afterwards. `differentiation-pack` builds the guided notes that shadow it.
-

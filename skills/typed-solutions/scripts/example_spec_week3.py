@@ -1,4 +1,4 @@
-# Handwritten solutions spec: 11 Methods Exam Revision Homework Week 3
+# Typed solutions spec: 11 Methods Exam Revision Homework Week 3
 # grid index -> list of parts (one list of lines per part column). \tick = one mark.
 SOL = {
  0: [  # Q1 write as a^k
@@ -34,13 +34,13 @@ SOL = {
  ],
  7: [  # Q8a average rate of change
    [r"V(0) = 200 \quad V(10) = 400",
-    r"ROC = \frac{V(10) - V(0)}{10 - 0} = \frac{400 - 200}{10} = 20 L/min \tick"],
+    r"ROC = \frac{V(10) - V(0)}{10 - 0} = \frac{400 - 200}{10} = 20 \text{ L/min} \tick"],
  ],
  8: [  # Q8b instantaneous rate
-   [r"V'(t) = 30 - 2t \tick", r"V'(10) = 30 - 2(10) = 10 L/min \tick"],
+   [r"V'(t) = 30 - 2t \tick", r"V'(10) = 30 - 2(10) = 10 \text{ L/min} \tick"],
  ],
  9: [  # Q8c maximum
-   [r"V'(t) = 0 \quad 30 - 2t = 0", r"t = 15 \tick", "@sign + 15 -", r"max V(15) = 200 + 30(15) - 15^2 = 425 L \tick"],
+   [r"V'(t) = 0 \quad 30 - 2t = 0", r"t = 15 \tick", "@sign + 15 -", r"max V(15) = 200 + 30(15) - 15^2 = 425 \text{ L} \tick"],
  ],
  10: [ # Q9 tangent: y = f'(a)(x - a) + f(a)
    [r"f(2) = 2^3 - 4(2) + 1 = 1",
@@ -53,9 +53,9 @@ SOL = {
  11: [ # Q10 sector: A = 1/2 theta r^2, l = theta r
    [r"A = \frac{1}{2}\theta r^2",
     r"30 = \frac{1}{2}(1.2)r^2 \tick",
-    r"r^2 = 50 \quad r = \sqrt{50} = 7.07 cm \tick",
+    r"r^2 = 50 \quad r = \sqrt{50} = 7.07 \text{ cm} \tick",
     r"P = 2r + r\theta = 3.2\sqrt{50}",
-    r"= 22.63 cm \tick"],
+    r"= 22.63 \text{ cm} \tick"],
  ],
  12: [ # challenge
    [r"2^{30} = (2^3)^{10} = 8^{10} \quad 3^{20} = (3^2)^{10} = 9^{10}",

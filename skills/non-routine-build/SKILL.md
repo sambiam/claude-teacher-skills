@@ -124,7 +124,7 @@ classroom management more often than on mathematics:
 
 - **As a slide** — problem alone, large, no clutter. Solution in the speaker
   notes. Use `scripts/copy_slide.py` and the patterns in
-  `templates/slide-patterns.pptx`.
+  `templates/slide-patterns.pptx` (both bundled with `deck-build`).
 - **On paper** — through `worksheet-build`, with real working space; these need
   room to try things.
 - **As Extra Hot** on an existing worksheet, clearly marked optional.

@@ -1,0 +1,34 @@
+{
+  "budget_manager_name": "Sam Bowler",
+  "budget_manager_first_name": "Sam",
+  "company_email": "sam.bowler789@schools.sa.edu.au",
+  "budget_manager_email": "sam.bowler789@schools.sa.edu.au",
+  "finance_email": "dl.1117.finance@schools.sa.edu.au",
+  "finance_subject": "PURCHASE REQUISITION",
+  "learning_area": "Mathematics",
+  "gst_rate": 0.1,
+  "budget_codes": {
+    "consumables": "1501-0000-7281-06",
+    "submissions": "1501-0000-7235-06"
+  },
+  "known_suppliers": [
+    "Winc",
+    "Officeworks",
+    "Haese Mathematics",
+    "Jacaranda",
+    "St George's Books",
+    "Casio Australia",
+    "Abacus Calculators",
+    "Australian Maths Trust",
+    "Harvey Norman",
+    "Delta Math",
+    "Times Tables Rock Stars",
+    "Mile End Office Furniture",
+    "Bunnings",
+    "Anthropic"
+  ],
+  "budget_code_labels": {
+    "1501-0000-7281-06": "MATHS - STUDENT LEARNING MATERIAL (CONSUMABLES)",
+    "1501-0000-7235-06": "MATHS - SUBMISSIONS"
+  }
+}

@@ -6,6 +6,7 @@ questions come from.
 ## Contents
 
 - Variation theory
+- Diagrams: what to label
 - Mild
 - Medium
 - Spicy — the formats
@@ -44,6 +45,41 @@ visible — for example, for algebraic simplification:
 > Adding and subtracting — simplify fully
 > Multiplying terms — simplify fully
 > Mixed practice — simplify fully
+
+## Diagrams: what to label
+
+Wherever the question *is* a labelled figure — area, perimeter, volume, angles,
+trigonometry, circles, scale drawings — the labelling is the question design,
+and two decisions do most of the work.
+
+**Label more than the formula needs.** A parallelogram carrying exactly a base
+and a height is not a question about parallelograms; it is an instruction to
+multiply the two numbers on the page, and a student can get every one right
+without knowing what a height is. Label the slant side as well and the question
+comes back to life: now the work is deciding which length is perpendicular. The
+move generalises — the non-parallel sides of a trapezium, all three sides of a
+triangle alongside its height, the circumference of a circle whose area is
+wanted, a cone's slant height beside its perpendicular height.
+
+This isn't a trick played on the student; it is the ordinary situation. Real
+figures arrive with every measurement marked, and a student who has only met
+exactly-labelled diagrams has practised arithmetic rather than geometry. Two
+things keep it fair: make the redundant value geometrically honest — Pythagorean
+triples make slant sides come out clean — and keep the values the formula does
+need tidy, so a right answer is still a clean number. Done this way the wrong
+answers become diagnostic: using the slant side instead of the height produces
+one specific number you can recognise across a whole set of books.
+
+The first question of a Mild block is the reasonable exception. Label it
+exactly, as the way in, then add the redundancy from the second question on.
+
+**Vary the orientation.** If every trapezium sits with its parallel sides
+horizontal, students learn "top and bottom" instead of "parallel", and the first
+rotated figure in the test defeats them. Rotate, reflect and shear across the
+set so the defining property is the only thing held constant — variation theory
+applied to the picture rather than to the expression. Include at least one
+figure whose perpendicular height is not vertical on the page, and at least one
+where the shape is not sitting on the side you would call its base.
 
 ## Mild
 

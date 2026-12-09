@@ -1,5 +1,5 @@
 ---
-name: "final-grading"
+name: final-grading
 description: "Grade a class set of final assignments against a rubric's performance standards: calibrate on graded exemplars, comment each document in Word, give A+ to E- (or I) per standard, run AI-use and plagiarism checks, and produce a grading document. Use for 'mark the final assignments', 'grade these submissions'."
 ---
 
@@ -43,13 +43,29 @@ B- = 10, B = 11, B+ = 12
 A- = 13, A = 14, A+ = 15
 ```
 
-Use **I** for a feature only when there is no evidence for it at all.
+Use **I** for a feature only when there is no evidence for it at all. A missing section (no discussion, no conclusion) is I, not E.
+
+### Decide what each feature owns before marking
+
+Write a one-line "owns / doesn't own" note for every feature, from its descriptor. Each error then counts against **one** feature, the one whose descriptor it fails. Never count the same error against two features. Typical boundaries for SACE mathematics (adapt the codes to the rubric):
+
+- **Concepts (e.g. CT1):** understanding shown in the work, such as justifying that each stationary point is a minimum and recognising that each case must actually be optimised. Not arithmetic, not notation.
+- **Techniques (e.g. CT2):** whether the techniques were selected and applied successfully to *every* problem the task sets (each trial, each shape). Accurate solutions earn A even if the general case is weak. A notation or working slip lowers this feature only if it carries through to a wrong answer. Trials that skip the technique (for example, choosing a dimension instead of optimising it) count here.
+- **Models (e.g. CT3):** the general cases and the models built: completeness, non-circular proofs, correct geometry, and keeping to the task's problem. A model that quietly changes the problem (fixing a dimension, switching to maximising volume) belongs here.
+- **Technology (e.g. CT4):** whether technology produced accurate results, judged on the mathematics. Don't lower it for not using graphs or anything else the task sheet doesn't require. It is lowered only by inaccurate technology-derived values and by equations typed as plain text instead of in the equation editor.
+- **Notation (e.g. RC3):** labels, units, symbols, ratio order, typos, and working slips that don't change the answer.
+- **Communication (e.g. RC4):** structure, logical order, explanations, omitted working, template prompts left in, and claims that go beyond the working.
+- **Interpretation, conclusions, conjecture (e.g. RC1, RC2, RC5):** graded on their own descriptors only.
+
+Never mark a student down for leaving out something the task sheet doesn't ask for. If a comment suggests it, word the comment as a suggestion and don't tag it as a deficiency.
 
 ## Step 3: Calibrate on the exemplars first
 
 1. Mark each exemplar fully, as if it were a student, and grade every feature.
 2. Write a calibration table: exemplar, given grade, your grade, and the features that decide the band.
 3. If your grade differs from the given grade, adjust how you read the descriptors until they agree. These become the thresholds for the class.
+4. Note the band each exemplar reaches on **each feature**, not just overall. An A exemplar usually has several A+ features. If your feature grades for an A exemplar contain no A+, your thresholds are too harsh.
+5. Treat any grade or comment the teacher has given a submission as calibration that outranks your own reading. When the teacher's grade differs from yours, work out *why* (which evidence you over- or under-weighted), write that down as a rule, and re-check every other student against it before finishing.
 
 ## Step 4: Read every submission properly
 
@@ -62,6 +78,12 @@ Follow Step 2 of `draft-feedback`: run pandoc with the table-flattening filter, 
 Recompute every number in Python. Each wrong value gets a comment.
 
 As you read, note each error with its paragraph index, the student's strengths, and the evidence for each feature.
+
+**Build a completion grid for every student.** Before grading, list every component the task requires for every case: for example, for each trial and each shape, set up the model, differentiate, solve, test that the point is a minimum, find the other dimensions, find the optimal value, and state the ratio. Then add each general case, conjecture, discussion and conclusion. Mark each cell done, done with errors, skipped, or missing. Grade from this grid and your reading notes. **Never grade from the comment record:** comments record what was praised or wrong, not what was missing.
+
+**Check equation-editor use properly.** Scan the `w:t` text outside `m:oMath` for typed maths: `′`, `^(`, `⇒`, `→`, `*`, `∛`, `√`, `²`, `³`, `/` between symbols, and long unrounded decimals. Then look at a rendered page to confirm. Count the typed lines per student.
+
+**Check consistency of understanding.** Compare what the general working shows with what the specific cases show. A correct, polished general proof next to trials that skip the minimum test, or that don't optimise at all, means the trials show the student's real understanding. Grade the concepts and techniques features on the trials and flag the gap in the integrity check.
 
 ## Step 5: Integrity check (AI use and plagiarism)
 
@@ -94,6 +116,8 @@ No single marker is meaningful, so look for clusters, and compare each student's
 - A sudden jump in register: a polished introduction or conclusion next to plain working.
 - Font changes on pasted blocks. Count runs per `w:ascii` font. A font that appears only on some paragraphs (such as Segoe UI or Aptos inside a Times or Calibri document) means the text was pasted from a browser, a translator or another student's file. Read what those runs say.
 - An acknowledged AI tool in the text or the bibliography.
+- Pasted web-page or image titles left in square brackets (e.g. "[Rectangular Prism – Meaningful Math]", a calculator-site name), and unfilled template placeholders such as "[your shape]".
+- Polished derivations in typed Unicode (⇒, ∛, "critical point condition", "to align the exponent powers") next to trials that show much weaker understanding.
 
 **D. File metadata** (`docProps/core.xml`, `docProps/app.xml`, `word/settings.xml`)
 
@@ -123,7 +147,8 @@ Never mention integrity concerns in student comments, in the grading document or
   - "Excellent use of the second derivative to confirm a minimum – RC2"
   - "Units should be cm³ – RC3"
   - "This substitution uses 15000 instead of 12500 – CT2"
-- **Tag.** End every comment with its feature code, e.g. " – CT2".
+- **Tag.** End every comment with the code of the feature that owns the issue (Step 2), e.g. " – CT2". A slip followed by a correct answer is tagged with the notation feature, not techniques. A suggestion for something the task sheet doesn't require is never tagged as a deficiency.
+- **Missing work.** Every skipped or missing cell in the completion grid (Step 4) gets a comment, not only the errors in work that was done. Uncommented gaps are the main way grades drift upwards on a later pass.
 - **Tone.** Name errors plainly and include brief positives where they are earned. Don't do the work for the student.
 - **Equations.** Put any equation in a comment on its own line as a real Word equation (OMML).
 - **Spelling and grammar.**
@@ -138,21 +163,22 @@ Never mention integrity concerns in student comments, in the grading document or
 
 ## Step 7: Grade, then apply comparative judgement
 
-1. **Grade each feature from the evidence.** Typical evidence includes:
-   - justification of results (for example, a minimum test);
-   - accuracy;
-   - complete, non-circular general cases;
-   - use of technology;
-   - interpretation in context;
-   - reasonableness and limitations;
-   - notation;
-   - communication;
-   - the conjecture.
-2. **Raw mean.** Average the values and round to a grade. A mean below 0.5 is I.
+1. **Grade one feature at a time across the whole class**, from the completion grids and reading notes. Grade CT1 for every student, then CT2, and so on. Look only at the evidence that feature owns, and don't look at the student's other feature grades while doing this.
+2. **Use these thresholds within the A band:**
+   - **A+:** the A descriptor is met in *every* case the feature covers, with nothing left to improve or one minor slip. It doesn't need to go beyond the task. Positive comments alone aren't enough: check the grid.
+   - **A:** met in every case, with one or two minor issues.
+   - **A−:** A-level work with several minor issues, or one case done weakly.
+   - **B range:** a required component is missing from several cases (for example, no minimum test in any trial), or one shape's cases weren't properly attempted.
+   - Apply the same logic in every band.
+3. **Don't let general working stand in for the cases.** A second derivative in the general case doesn't make up for missing minimum tests in the trials, and a correct general prism proof doesn't make up for prism trials that were never optimised. Credit the general case under the models feature. Grade the trials under concepts and techniques.
+4. **Expect uneven profiles.** Flawless mathematics with weak communication should show A-range mathematics features and a low communication grade. If a student's grades all sit within a sub-grade or two, check that each one has its own evidence.
+5. **Coverage.** When a student completes only part of the task, grade each feature on what it owns, capped by how much of the task was done. Don't spread the missing parts across every feature.
+6. **Raw mean.** Average the values and round to a grade. A mean below 0.5 is I.
 3. **Comparative judgement.**
    - Rank the class and place each student against the exemplar ladder and their neighbours in the ranking.
-   - Where the mean grade doesn't match where the work sits, adjust it.
+   - Where the mean grade doesn't match where the work sits, adjust the **final grade only**. Never change feature grades during comparative judgement.
    - **Report every adjustment explicitly**: raw mean → adjusted final grade, with the reason.
+   - Sanity-check the top of the ranking: for each student graded A− or above, confirm from the grid that every trial of every shape was actually optimised and justified.
    - Note any borderline result within about 0.3 of a grade boundary.
 
 ## Step 8: Build the outputs
@@ -186,7 +212,18 @@ Keep the report short:
 - the integrity flags, by level, with one line of evidence each;
 - where the files are.
 
+## Re-grading after teacher feedback
+
+1. Check modification times. Comments dated after the first marking are the teacher's. Treat them, and any grade the teacher gives, as calibration (Step 3).
+2. **Re-read every report in full.** Don't re-grade from your earlier comments or grades: rebuild the completion grids and grade from them.
+3. Never delete or reword the teacher's comments. Edit only your own, in `comments.xml`.
+4. Retag or reword your own comments that the new rules make wrong.
+5. The teacher may still be marking. Commit with `expectedMtimeMs`. If a file is rejected because it changed, re-stage it, read the teacher's new edits, and fold them in.
+6. Save the regenerated grading document and notes under new names if the originals are open in Word. List old → new feature grades with reasons.
+
 ## Gotchas
+
+- Grades drift upwards when they are taken from comments or from general proofs instead of from every trial. Grades drift downwards when one error is counted twice, notation lowers techniques, technology is marked down for missing graphs, or A+ is saved for work beyond the task.
 
 - Students copy template headings, so never comment on template wording.
 - A draft may be resubmitted unchanged as the final.

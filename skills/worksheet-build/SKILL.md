@@ -1,6 +1,6 @@
 ---
-name: "worksheet-build"
-description: "Produce a printable mathematics worksheet as DOCX and a matching answer sheet handwritten in Sam's writing as Word ink inside the working boxes — Mild/Medium/Spicy sections plus an Extra Hot challenge, one section per atom, variation-theory sequencing, working space sized per row, real Word equation objects. Use when the practice genuinely has to be on paper: 'make a worksheet for', 'print something for', 'they need a handout', 'the questions need diagrams', 'a card sort', 'turn these questions into a worksheet', 'regenerate the answer sheet', or after practice-audit reports insufficient practice. For Years 7-9 check first whether questions in the deck answered in books would do instead; for Years 10-12 prefer senior-homework-build. Also edits an existing worksheet and regenerates its answers."
+name: worksheet-build
+description: "Produce a printable mathematics worksheet as DOCX and a matching answer sheet with the answers typed as Word equations inside the working boxes — Mild/Medium/Spicy sections plus an Extra Hot challenge, one section per atom, variation-theory sequencing, working space sized per row, real Word equation objects. Use when the practice genuinely has to be on paper: 'make a worksheet for', 'print something for', 'they need a handout', 'the questions need diagrams', 'a card sort', 'turn these questions into a worksheet', 'regenerate the answer sheet', or after practice-audit reports insufficient practice. For Years 7-9 check first whether questions in the deck answered in books would do instead; for Years 10-12 prefer senior-homework-build. Also edits an existing worksheet and regenerates its answers."
 ---
 
 # Building worksheets and answer sheets
@@ -128,6 +128,21 @@ give them mathematics to do, so every line of prose has to earn its place.
 
 Follow `references/docx-production.md`. The rules most often broken:
 
+- **Don't print the formula beside the questions that use it.** A heading
+  reading "Trapeziums — Area = ½(a + b)h" has already answered the only
+  interesting question on the page, and recalling the formula is most of what
+  the practice is for. Parenthetical hints do the same damage — "(a and b are
+  the parallel sides, wherever they are on the page)" hands over precisely the
+  discrimination the questions were built to test. Name the shape or the
+  operation and stop. Where a class genuinely needs the formulas in front of
+  them, put them once in a reference strip at the top of the sheet or leave
+  them on the board, so the support is a deliberate scaffold rather than a free
+  answer stapled to every question.
+
+## D — Build
+
+Follow `references/docx-production.md`. The rules most often broken:
+
 - **Working space sits directly under the questions it belongs to.** A row of
   four short questions, then a row of blank boxes beneath them, then the next
   row. Never two rows of questions sharing one large space — students must see
@@ -158,9 +173,19 @@ Follow `references/docx-production.md`. The rules most often broken:
 - **Spicy and Extra Hot get their own layout** — numbered heading, full width,
   equations on separate lines, generous space. Don't force them into the
   four-column fluency grid.
+- **Diagram-based questions**: label more than the formula needs, vary the
+  orientation, and size each figure to its labels. `references/question-design.md`
+  covers what to label; `references/docx-production.md` covers drawing and
+  checking them, and
+  `diagram-labels` puts the labels on as movable, editable text boxes rather
+  than baking them into the picture.
 - **A4 portrait**, margins that survive classroom printing, body text 11–12 pt
   minimum, prominent section headings, readable in greyscale. If it doesn't
-  fit, cut questions — never shrink the font.
+  fit, cut questions — never shrink the font or the figures. A page count the
+  teacher asked for is a preference; legible type, legible diagrams and full
+  coverage of the named atoms are requirements. When they collide, add the page
+  and say so in the handover — a teacher can cut a section in seconds, but
+  cannot rescue a diagram whose labels have collided.
 
 ## E — Validate
 
@@ -178,25 +203,26 @@ impossible conditions, multiple solutions where the wording implies one,
 accidental duplicates, ambiguous variables, references to a diagram that isn't
 there, and answers needing knowledge not yet taught.
 
-Render and inspect before delivering: page count, equations, line wrapping,
-box heights, page breaks, orphaned headings, whether Spicy is cramped, whether
-any page ends half empty. Never deliver an unrendered DOCX.
+Render and inspect before delivering: page count, equations, every diagram
+label read at print size, line wrapping, box heights, page breaks, orphaned
+headings, whether Spicy is cramped, whether any page ends half empty. Never
+deliver an unrendered DOCX.
 
 A worksheet with wrong answers is worse than no worksheet — it destroys trust
 in everything else the system produces. Flag anything you can't fully verify.
 
-## F — Answer sheet (handwritten)
+## F — Answer sheet
 
-The answer sheet is the **final** worksheet with the answers **handwritten in
-Sam's writing as Word ink inside each working box**, made with the
-`handwritten-solutions` skill — not a second typed document. Each answer sits
+The answer sheet is the **final** worksheet with the answers **typed as Word
+equations inside each working box**, one step per line, made with the
+`typed-solutions` skill — not a separate list of answers. Each answer sits
 in the box belonging to its question, so a teacher can scan down the page
 instead of cross-referencing a list, and the two files can never drift apart.
 
 `python grids.py worksheet.docx` lists every empty working box as its own
 region (`box n`, with the question above it); write `spec.py` with one list of
 lines per box, set `TICKS = False` (worksheets carry no marks), and run
-`inkdoc.py worksheet.docx spec.py "<topic>_answer_sheet.docx" --pdf`. Check how
+`typeddoc.py worksheet.docx spec.py "<topic>_answer_sheet.docx" --pdf`. Check how
 each method was taught in the lesson's deck so the working matches it.
 
 - Final answer alone for simple fluency questions.
@@ -210,13 +236,14 @@ each method was taught in the lesson's deck so the working matches it.
   indicates.
 
 Render the answer sheet PDF and inspect every page: each answer in its own
-box, legible, smooth strokes, nothing running into the next row of questions.
+box, every line an equation object, nothing running into the next row of
+questions.
 
 ## Building both files from one script
 
 One script, one shared question data structure — each question carrying its
 expression, final answer and intermediate working. The script builds the
-worksheet, and also writes the `handwritten-solutions` spec from the same
+worksheet, and also writes the `typed-solutions` spec from the same
 data, in box order, so answers can't drift onto the wrong questions.
 
 ## Editing an existing worksheet
@@ -225,15 +252,14 @@ The existing document is the source of truth. Preserve the teacher's edits —
 reworded questions and rearranged sections are intentional unless they create a
 mathematical error — and change only what was asked plus formatting that breaks
 as a result. Never silently regenerate from an older version. Regenerate the
-answer sheet by re-inking the current worksheet, not by editing the previous
+answer sheet by rebuilding it over the current worksheet, not by editing the previous
 answer sheet.
 
 ## Output
 
 ```
 <unit>/<lesson>/<topic>_worksheet.docx
-<unit>/<lesson>/<topic>_answer_sheet.docx      (handwritten ink)
-<unit>/<lesson>/<topic>_answer_sheet.pdf
+<unit>/<lesson>/<topic>_answer_sheet.docx      (typed equations over the worksheet)
 ```
 
 Report briefly: question count, estimated working time, which atoms each

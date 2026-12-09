@@ -1,5 +1,5 @@
 ---
-name: "ssdd-build"
+name: ssdd-build
 description: "Build SSDD sets — Same Surface, Different Deep structure — four questions sharing one diagram, context or set of numbers that each need completely different mathematics. Use for interleaving and for the specific failure where students pick a method from surface features without reading: 'they just see a right angle and reach for Pythagoras', 'make an SSDD for', 'I need a starter that mixes topics', 'something to interleave', 'they can do it in the exercise but not in the test', 'four questions on the same diagram', or when revising several topics at once. Best after the individual methods are secure; works as a starter, plenary or revision task. Produces one four-question slide or handout with full solutions."
 ---
 
@@ -217,7 +217,7 @@ Full solutions for all four, plus the part that makes the set worth running:
 
 - **As a slide** — the stem large in the centre, four questions in the
   quadrants around it, matching the exemplar layout. Use
-  `scripts/copy_slide.py` with `templates/slide-patterns.pptx`; the retrieval
+  `deck-build`'s `scripts/copy_slide.py` and `templates/slide-patterns.pptx`; the retrieval
   starter pattern already has the quadrant structure and dividers. Where the
   shared stem is a labelled triangle, build it with `scripts/triangle_geometry.py`
   (see **Geometry diagram construction** above) rather than placing shapes by
