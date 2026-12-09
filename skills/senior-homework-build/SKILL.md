@@ -1,6 +1,6 @@
 ---
-name: "senior-homework-build"
-description: "Build the weekly homework sheet for a Year 10, 11 or 12 maths class — one page consolidating the core skills taught that week, with spaced retrieval of earlier topics, exam-style questions in the course's format, and a separate worked-solutions sheet handwritten in Sam's writing as Word ink. Use for senior homework rather than per-lesson worksheets: 'homework for my Year 11s', 'weekly consolidation sheet', 'what should the Methods class do this week', 'they need something to practise over the weekend', 'a revision sheet for the senior class', 'exam practice on this week's work'. Reads the week's lesson decks and atomisations to work out what was actually covered rather than what was planned. Produces two DOCX files."
+name: senior-homework-build
+description: "Build the weekly homework sheet for a Year 10, 11 or 12 maths class — one page consolidating the core skills taught that week, with spaced retrieval of earlier topics, exam-style questions in the course's format, and a separate worked-solutions sheet typed as Word equations over the homework sheet. Use for senior homework rather than per-lesson worksheets: 'homework for my Year 11s', 'weekly consolidation sheet', 'what should the Methods class do this week', 'they need something to practise over the weekend', 'a revision sheet for the senior class', 'exam practice on this week's work'. Reads the week's lesson decks and atomisations to work out what was actually covered rather than what was planned. Produces two DOCX files."
 ---
 
 # Weekly homework for senior classes
@@ -92,9 +92,10 @@ robust when printed at 90%.
 A separate document, not an answer key appended to the sheet — these get handed
 back or displayed, and a solutions section on the student sheet defeats it.
 
-The solutions are **the homework sheet with the working handwritten in Sam's
-writing as Word ink in each working space**, made with the
-`handwritten-solutions` skill (teacher copy; name line reads WORKED SOLUTIONS).
+The solutions are **the homework sheet with the working typed as Word
+equations in each working space**, one step per line with the `=` signs
+aligned, made with the `typed-solutions` skill (teacher copy; name line reads
+WORKED SOLUTIONS).
 Check how each method was taught in the week's decks so the working matches
 it.
 
@@ -107,7 +108,7 @@ it.
   senior work generates these constantly.
 
 Generate the sheet from **one script with one shared question structure**,
-and have the same script write the `handwritten-solutions` spec (one list of
+and have the same script write the `typed-solutions` spec (one list of
 lines per working space, `\tick` once per mark on the exam-style questions)
 in the order `grids.py` numbers the spaces. Maintaining two sources is how
 answers end up attached to the wrong questions.
@@ -124,14 +125,14 @@ weekend.
 
 Render both files and look at them before delivering: page count, equations,
 line wrapping, working space, nothing orphaned or overflowing — and on the
-solutions, handwriting inside its spaces, legible, ticks equal to marks.
+solutions, working inside its spaces, every line an equation object, ticks
+equal to marks.
 
 ## Output
 
 ```
 <unit>/homework/<class>-week-<N>.docx
-<unit>/homework/<class>-week-<N>-solutions.docx   (handwritten ink)
-<unit>/homework/<class>-week-<N>-solutions.pdf
+<unit>/homework/<class>-week-<N>-solutions.docx   (typed equations over the sheet)
 ```
 
 Report: which atoms the core section covers, which older topics the retrieval

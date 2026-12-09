@@ -1,5 +1,5 @@
 ---
-name: "slop-build"
+name: slop-build
 description: "Write fluency practice for a maths skill as a sequenced set of questions — either a long SLOP run banded by structural feature, or a short minimally different sequence where consecutive questions change exactly one thing so students can predict before they calculate, run with Reflect-Expect-Check-Explain. Use when a skill has just been taught and students need repetitions that build rather than repeat: 'they need more practice on', 'write me a set of questions for', 'make a SLOP for', 'I want a sequence where only one thing changes', 'something for mini-whiteboards', 'intelligent practice', 'variation questions', or when an exercise is too short or jumps difficulty too fast. Outputs question slides for the deck (Years 7-9) or a printable set, always with answers."
 ---
 
@@ -105,7 +105,7 @@ so the prompts need to be visible, not just intended.
 
 **Years 7–9** — question slides for the deck, answered in books. Four to eight
 per slide, band boundaries visible, answers on the following slide. Build with
-`scripts/copy_slide.py` using the patterns in `templates/slide-patterns.pptx`;
+`scripts/copy_slide.py` using the patterns in `templates/slide-patterns.pptx` (both bundled with `deck-build`);
 `standards/good-deck.md` has the mechanics. No worksheet unless the questions
 genuinely need print.
 

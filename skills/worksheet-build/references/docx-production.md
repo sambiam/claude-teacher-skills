@@ -9,6 +9,7 @@ working boxes, and checking that what you built is what you meant.
 
 - Page setup
 - The working-space pattern
+- Drawing diagrams
 - Equations (OMML) — verified code
 - Building the answer sheet from the same source
 - Rendering and checking
@@ -16,7 +17,12 @@ working boxes, and checking that what you built is what you meant.
 
 ## Page setup
 
-- A4 portrait, roughly two pages. Cut questions before shrinking type.
+- A4 portrait. A requested page count is a target to design towards, not a
+  constraint to sacrifice the mathematics to. When the content won't fit, cut
+  questions first — and add a page before shrinking type or figures. A
+  three-page sheet that can be read beats a two-page sheet that can't, the
+  teacher can drop a section in seconds, and a squeezed diagram is not
+  recoverable at the photocopier.
 - Margins around 1000–1440 DXA (0.7–1.0") so nothing is lost to the
   photocopier's edge.
 - Body text 11–12 pt minimum; section headings clearly larger and bold.
@@ -80,6 +86,44 @@ const row = new Table({
 });
 ```
 
+## Drawing diagrams
+
+Generate figures as images — `matplotlib` is available — rather than assembling
+them from Word shapes — draw the geometry only and put the labels on with the
+`diagram-labels` skill, so a teacher can move or correct them in Word — and
+check them the way you check equations: by looking at
+them, at the size they will actually be printed.
+
+**Every label must be unmistakably attached to the edge it measures.** This is
+where generated diagrams fail, and the failure is not cosmetic. A height label
+that drifts up against the slanted side of a parallelogram teaches the exact
+misconception the worksheet was built to prevent, and a student who reads the
+picture correctly gets marked wrong. Put a side label outside the figure, along
+its edge, offset perpendicular to that edge; put a perpendicular-height label
+beside the dashed height segment itself, not out at the margin where the nearest
+line is a side. Rotating a shape rotates its geometry, so compute every offset
+from the rotated edge — an offset that looks right at 0° lands inside the shape
+at 90°, which is why a set that renders cleanly in one orientation can fall
+apart in another.
+
+**Size each figure to its labels, not to the space left on the page.** A shape
+carrying five labels needs room for five labels; squeeze it and they collide,
+overlap the outline, or drift to the wrong edge. Text is drawn at a fixed point
+size while the drawing scales, so shrinking a figure closes label gaps far
+faster than it shrinks the shape. If the labels don't fit, the figure is too
+small — enlarge it and take the extra page.
+
+**Keep the picture self-consistent.** "Not drawn to scale" excuses the
+proportions, not the relationships: a right-angle marker has to sit on an actual
+perpendicular, a side you called longer should be drawn longer, and a figure
+described as a right trapezium must be drawn with a right angle. Students read
+these cues whether or not you intended them to.
+
+Then render, and read every figure at print size asking one question of each
+label: *which single edge does this measure?* If it takes a moment to decide,
+the student will get it wrong. Do this before assessing anything else about the
+page — a beautifully laid out sheet of mislabelled diagrams is worth nothing.
+
 ## Equations (OMML) — verified code
 
 Use the `docx` library's `Math*` classes. They emit `<m:oMath>` — genuine Word
@@ -123,11 +167,12 @@ labels and equations share one line without a text-mode approximation.
 
 ## Building the answer sheet from the same source
 
-Generate both documents from one script with a single question data
-structure, and produce the answer sheet by swapping the empty working cell for
-a cell containing the answer. That is what guarantees the two files stay
-aligned — hand-copying question order between two scripts is where answers
-drift onto the wrong questions.
+Generate the worksheet and the `typed-solutions` spec from one script with a
+single question data structure, then build the answer sheet by laying the typed
+working over the final worksheet's empty boxes (`typeddoc.py`). The worksheet's
+own boxes are never edited, so the two files paginate identically. That is what
+guarantees the two files stay aligned — hand-copying question order between two
+scripts is where answers drift onto the wrong questions.
 
 Regenerate the answer sheet after any change to the worksheet, and always from
 the final worksheet content.
@@ -164,10 +209,11 @@ check is meaningless, because the space equations occupy won't be represented:
 apt-get update && apt-get install -y libreoffice-math   # no sudo in this container
 ```
 
-Inspect every page for: intended page count, equation rendering, line
-wrapping, table dimensions, working-box height, sensible page breaks, headings
-not orphaned at the foot of a page, a Spicy section that isn't cramped, and —
-on the answer sheet — every answer sitting under its own question. Revise and
+Inspect every page for: intended page count, equation rendering, every diagram
+label attached to the right edge and clear of the outline, line wrapping, table
+dimensions, working-box height, sensible page breaks, headings not orphaned at
+the foot of a page, a Spicy section that isn't cramped, and — on the answer
+sheet — every answer sitting under its own question. Revise and
 re-render until it's right. Never deliver an unrendered file.
 
 For symbolic verification of the answers themselves, `sympy` is available:

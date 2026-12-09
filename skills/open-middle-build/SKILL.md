@@ -1,5 +1,5 @@
 ---
-name: "open-middle-build"
+name: open-middle-build
 description: "Write Open Middle constrained-digit problems for a maths skill — a skeleton with empty boxes and a rule such as 'using the digits 1 to 9 at most once each, fill the boxes to make x as large as possible' — with the true optimum found by exhaustive search and the insight that finds it written up for the teacher. Use whenever a challenge, extension or Spicy question is needed that has no ceiling and every student can start: 'I need something for the fast finishers', 'give me a Spicy question for', 'make an open middle for', 'something challenging on', 'an extension task that isn't just harder numbers', 'a low floor high ceiling task'. Prefer this over harder arithmetic for extension. Verifies answers by enumeration, never by intuition."
 ---
 
@@ -114,7 +114,7 @@ not an exercise.
 
 - **As a Spicy panel** in a lesson deck: the skeleton and the rule in the red
   box, answer in the speaker notes. Use `scripts/copy_slide.py` and the
-  patterns in `templates/slide-patterns.pptx`.
+  patterns in `templates/slide-patterns.pptx` (both bundled with `deck-build`).
 - **As a full slide** for whole-class work: skeleton large and centred, rule
   above it, nothing else.
 - **On a worksheet**: hand it to `worksheet-build`, which renders the boxes as

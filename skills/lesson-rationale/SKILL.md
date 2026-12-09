@@ -24,7 +24,8 @@ the topic:
   and future nodes of the flow diagram must come from
 - `classes/<class>/profile.md` — year level, period length, cohort
 - `standards/explicit-instruction.md` — slide conventions
-- `templates/` — the branded template
+- `templates/` — the branded template (`deck-build` bundles `lesson-template.potx`
+  and `slide-patterns.pptx` if the folder has none)
 - the existing lesson deck, if there is one
 
 The prior/future ideas have to be things *this* cohort has actually met or
@@ -148,6 +149,21 @@ What each of those has in common, and what a new headache needs:
 Where the idea is about precision rather than effort, the headache can be
 disagreement instead of tedium — get the class to produce four different
 answers to the same question, then show that the new idea is what settles it.
+
+**Build it in two beats: "you can do this" → "but not with these
+numbers".** First, a question every student can answer from what is on the
+screen (a value already in the table: *"When will Tomás have $63?"*). Then,
+revealed on click, the same question with numbers far outside the table
+(*"Today's challenge: when will he have $168?"*). The first beat proves the
+method they have works; the second shows exactly where it breaks.
+
+**Make sure the challenge actually hurts for most of this class.** If a
+typical student could reach the answer within two minutes by reasoning —
+300 cm for a sunflower growing 3 cm a week is just (300 − 12) ÷ 3 — it is a
+normal question, not a headache. Choose the harder direction: when the
+forward version (find y) is still reachable, make them work backwards
+(find x), and push the numbers until the table method is plainly hopeless.
+Never build the headache from the test's own scenario.
 
 ## Slide placement
 

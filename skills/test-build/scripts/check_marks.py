@@ -32,6 +32,7 @@ import zipfile
 import xml.etree.ElementTree as ET
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+MATH = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 
 # "(3 marks)", "(1 mark)", "[3]", "3 marks" at the end of a line
 MARK_PATTERNS = [
@@ -61,7 +62,8 @@ def paragraphs(path):
     def walk(node, in_table):
         for child in node:
             if child.tag == f"{W}p":
-                text = "".join(t.text or "" for t in child.iter(f"{W}t"))
+                # w:t for ordinary text, m:t for equations (typed-solutions puts its ticks there)
+                text = "".join(t.text or "" for t in child.iter() if t.tag in (f"{W}t", f"{MATH}t"))
                 yield text, in_table
             elif child.tag == f"{W}tbl":
                 yield from walk(child, True)

@@ -80,6 +80,9 @@ The deck is a rendering of a lesson design, not the design itself. You need:
 
 - `<unit>/<lesson>/atomisation.md` — the atoms, typed, with Assume/Check/Teach
 - `<unit>/<lesson>/teaching-sequence.md` — how each is taught
+- `<unit>/<lesson>/explanation-script.md` — what the teacher says during each
+  cognitive-routine I do, if `explanation-script` has been run (its narration
+  goes in the speaker notes of those slides)
 
 If either is missing, run `atomise` and `teaching-sequence` first. Building
 slides from a topic name produces a deck that covers the topic and teaches the
@@ -100,6 +103,11 @@ scripts/omml.py                   LaTeX -> real PowerPoint equation objects
 scripts/anim.py                   click-to-reveal entrance animations
 scripts/triangle_geometry.py      vertices, labels and tick marks for a custom triangle diagram
 ```
+
+All of these ship with this skill (paths are relative to the skill's folder).
+The template and pattern deck are the faculty's own: replace them with your
+school's branded versions if you have them — `find_pattern` only needs each
+pattern slide's speaker notes to start `PATTERN: <NAME> —`.
 
 **Copy the pattern; don't rebuild it.** These positions have been used in front
 of classes. Reconstructing a layout from coordinates gets you something that
@@ -233,6 +241,12 @@ video from inside the deck on the day.
 
 ## Geometry diagram construction
 
+Any diagram that carries labels a teacher might want to move or correct —
+dimension labels, values, vertex names — gets its labels from `diagram-labels`:
+the geometry is a picture and the labels are editable text boxes over it, never
+text baked into the pixels. The geometry helpers below decide where those
+labels go.
+
 For a **custom** diagram — one drawn in code because no template pattern
 covers it, most often a labelled triangle for a trig lesson — don't re-derive
 the coordinate geometry inline. `scripts/triangle_geometry.py` builds the
@@ -291,6 +305,23 @@ longest, a given obtuse angle shouldn't render as visibly acute.
 against the question; a mismatch is a sign or offset error in the coordinate
 math, which a text-only slide audit won't catch.
 
+## Assessment questions are targets, never slide content
+
+The atomisation quotes the real test questions so the lesson can aim at
+them. **No slide may reuse a test question's scenario or numbers** — not
+as a worked example, a check, a worded context or a practice question. Keep
+the structure, change both the context and the numbers. The failure this
+prevents, from the 8B finding-values deck: the test's sunflower (12 cm,
+grows 3 cm a week) became the worded I do, and the test's `y = 4x + 9`,
+`y = 41` became the I do — the class would have rehearsed the test.
+
+Before saving, sweep for it in code: pull every equation, context noun
+(sunflower, phone plan, Mia…) and distinctive number pair from the papers
+in the topic's `01. Assessment` folder and assert none appears on a slide.
+The real test is absolute. Scenarios from the practice test are better
+avoided too, because it is the class's revision paper; if you reuse one,
+say so in the report.
+
 ## Structure
 
 1. **Retrieval starter** — 3–4 numbered questions in quadrants, one from last
@@ -336,10 +367,27 @@ panel, not extra slides.
 
 ## Check-for-understanding slides: one question, backups behind a click
 
-A check inside the teaching sequence carries **one standard question and one
-Spicy, and nothing else on screen.** Extra questions go on the same slide,
-hidden, each revealed by its own click, and used only if the class gets the
-first one wrong.
+A check inside the teaching sequence carries **one standard question and
+nothing else on screen** (plus a Spicy only if the Spicy rule below says the
+time gap justifies one). Extra questions go on the same slide, hidden, each
+revealed by its own click, and used only if the class gets the first one
+wrong.
+
+**Layout of a check or testing slide.** Put the standard question and its
+backups **in a single row across the top of the slide**, with a **large
+mini-whiteboard image beneath them spanning nearly the full slide width**,
+so the teacher has room to draw. Each backup carries the word *Backup* in
+small text directly above it, and each one (label and question together)
+appears on its own click. Do not put backups in small text underneath the
+whiteboard or down the side.
+
+**Answers on a check slide are hidden and small.** If you include answers
+at all, they go in small text **below** the whiteboard image — never inside
+the working area — and each one is animated to appear on click. An answer
+that is visible when the slide opens has given the check away. Write the
+answer as a plain text box rather than an equation object, so the animation
+targets a simple shape, and confirm in code that the shape id is in the
+slide's `<p:timing>` (see **Before handing over**).
 
 Do not label them (a), (b), (c). A lettered list reads as a set to be completed
 and that is the opposite of what a check is for.
@@ -422,8 +470,27 @@ layout, so the eye tracks the mathematics rather than a shape shifting two
 millimetres. Cloning guarantees this; rebuilding doesn't. Render each
 expression at the same fontsize and centre it identically.
 
+**Size the run by what each item adds, not by habit.** Every item after
+the first must change something that changes the *method or the answer* —
+the sign of the coefficient, the unknown written on the right
+(`32 = 6x − 4`), the constant written first (`2 + 5x = 37`), a decimal
+coefficient. An item that differs only in its numbers is drilling, and
+once the class has it, drilling is a wasted slide. Equally, don't stop at
+one: a simple operation with a small change still needs three or four
+items before it is secure. The same test applies across the whole deck —
+don't add a second I do, a second check or a diagnostic MCQ for a concept
+the class has just shown it has, unless it introduces a new case.
+
 **Fact.** State it on one slide, *Repeat back* cue in the corner, then move it
 into the persistent reference panel for the rest of the lesson.
+
+**A repeat-back is only for things students must hold in memory** — a
+formula, a definition, a named fact (`c is the starting value`, `slope =
+rise ÷ run`). A procedural instruction is not a fact: "Given y? The rule
+equals the y-value" is a step in a routine, and a class chanting it back
+sounds like nonsense. Model it as an I do instead, with no repeat-back cue.
+If you can't imagine the sentence on a formula sheet, it doesn't get a
+repeat-back.
 
 State it as the object itself, not as a sentence about the object. A labelled
 diagram beside a real equation object, and an instruction that makes the class
@@ -471,9 +538,16 @@ jumps from a complete worked example straight to a bare problem has no rung in
 the middle, and it is always the students who copied your example correctly who
 fall off it.
 
-**Every slide that wants a written response gets the mini-whiteboard graphic
-with the answer stems already on it** — `x =`, `y =`, `P =`, `missing =` — and
-nothing else. The stems are what stop half the class writing a bare number and
+**The mini-whiteboard image is only for testing slides where students do
+working** — checks, You dos, minimal-difference runs and decision runs
+answered on boards. It never goes behind an I do, a fact slide or any other
+teaching slide: there the maths sits on the clean slide, and the teacher
+inks beside it. Don't put red click-reveal answers on I do or You do slides
+either — the teacher writes them.
+
+**Every testing slide that wants a written response gets the mini-whiteboard
+graphic with the answer stems already on it** — `x =`, `y =`, `P =`,
+`missing =` — and nothing else. The stems are what stop half the class writing a bare number and
 the other half writing a sentence, and they are the same stems the answer slide
 will fill in. This applies to a question slide lifted from another deck as much
 as to one you built: drop the whiteboard underneath it and write the stems on.
@@ -579,11 +653,22 @@ example with a given property, do it in the fewest steps, generalise, work
 backwards. Sources in `standards/practice-types.md`; `open-middle-build` writes
 good ones.
 
-**Where it goes: retrieval, checks and practice. Not on an I do or a You do.**
-Those slides are modelling one step to the whole room at one pace, and a second
-question in the corner is exactly the split attention the one-question rule
-exists to prevent. The first slide students work independently on is the first
-slide that needs a Spicy.
+**Where it goes: only where the time gap is large.** Put a Spicy on a slide
+only when the fastest students will finish well before the slowest — a
+lengthy substitution some do in their heads while others take two minutes,
+a multi-step book practice set, the retrieval starter. A ten-second check
+(`4x = 32`) or a short single-step item has no gap to fill, so it gets no
+Spicy. Never on an I do or a You do: those slides model one step to the
+whole room at one pace, and a second question in the corner is exactly the
+split attention the one-question rule exists to prevent.
+
+**It must be genuinely hard for the strongest students in the class.**
+Swapping in a negative number, or the same question with bigger numbers, is
+not a Spicy. Good ones make students work backwards or construct something:
+*"Write an equation in the form 9 = mx + c whose solution is x = 4"*;
+substitute a fraction (*find y when x = ¾*); find the missing constant from
+a point. The test: would the top student need to think for at least as long
+as the slowest student takes on the main question?
 
 **Put the Spicy's answer on the slide** — small, under the box or beside it, or
 on the matching answer slide if there is one. It is the question most likely to
@@ -603,7 +688,8 @@ lesson is trying to automate does not.
 Everything teacher-facing goes here, nothing on the slide: what each distractor
 diagnoses and what to do about it, the misconception targeted, timing, what to
 cut if the class is slow, who to call on, and for NPPPN slides why this example
-is positive or negative.
+is positive or negative. Where an I do has no script, run `explanation-script` for
+it rather than improvising the narration.
 
 ## Improving an existing deck
 
@@ -690,6 +776,12 @@ this by construction — it offsets each label along its own direction from the
 centroid rather than by a flat vertical shift — so prefer it over hand-placed
 coordinates for a triangle diagram.
 
+**Check the animations in code, not by eye.** For every check slide, assert
+that each backup and each answer shape id appears in that slide's
+`<p:timing>`. Assert too that no answer shape sits inside the whiteboard
+image's bounds. A check slide whose answers show from the first frame is the
+defect teachers notice first.
+
 Two things the PDF will not tell you, so say them in your report rather than
 implying they were checked: **click animations don't survive the export** (the
 teacher needs to run slideshow view once), and the PDF shows the equation
@@ -699,4 +791,3 @@ PowerPoint parsed the OMML.
 Save alongside the original rather than over it. Then report: what was built or
 changed slide by slide, which atoms each phase covers, decisions you made where
 the standards were silent, and anything the teacher needs to resolve.
-

@@ -21,8 +21,8 @@ scripts/omml.py                     equation(), equation_lines() — real equati
 scripts/anim.py                     click-to-reveal entrance animations
 ```
 
-Filenames vary between departments — check the actual template folder rather than
-assuming these exact names.
+All of these ship inside the `deck-build` skill folder. A school may keep its own
+branded versions — check the class folder's template folder first and prefer it.
 
 Three of `deck-build`'s rules bind this skill absolutely:
 
