@@ -1,12 +1,12 @@
 # Maths Teaching Skills Pack
 
-28 skills for planning, building, and auditing maths lessons — atomising
+29 skills for planning, building, and auditing maths lessons — atomising
 content, designing teaching sequences and explanation scripts, building slide
-decks, worksheets, tests, practice, labelled diagrams, and relief lessons, giving feedback on student drafts, grading final assignments,
+decks, do nows and lesson starters, worksheets, tests, practice, labelled diagrams, and relief lessons, giving feedback on student drafts, grading final assignments,
 building rubrics, bilingual vocabulary lists and budget requisitions,
 and auditing existing resources.
 
-This is a **plugin bundle**: all 28 skills below install in one step,
+This is a **plugin bundle**: all 29 skills below install in one step,
 instead of teachers having to zip and upload each skill individually.
 
 ## How to install
@@ -19,7 +19,7 @@ install the plugin from it:
 /plugin install maths-teaching-skills@claude-teacher-skills
 ```
 
-All 28 skills are added in one go. To update later, run
+All 29 skills are added in one go. To update later, run
 `/plugin marketplace update claude-teacher-skills` followed by
 `/plugin update maths-teaching-skills`.
 
@@ -54,6 +54,11 @@ the slide-pattern deck (`templates/slide-patterns.pptx`) and the helper scripts
 (`copy_slide.py`, `omml.py`, `anim.py`) that the slide-producing skills use. Swap
 the two templates for your school's own branded versions if you have them.
 
+`do-now-starter-build` ships with its own slide template (including the timer
+video), fonts and scripts, and needs python-pptx, matplotlib and Pillow. It works
+best with a unit plan and any existing starter bank to read, but will ask for the
+topic and recent lessons if there isn't one.
+
 ## What's included
 
 | Skill | What it does |
@@ -62,6 +67,7 @@ the two templates for your school's own branded versions if you have them.
 | teaching-sequence | Designs the instructional sequence, examples, and diagnostic questions for an atom |
 | explanation-script | Writes the faultless-communication narration script for a worked example |
 | deck-build | Builds (or repairs) a lesson PowerPoint from proven slide patterns |
+| do-now-starter-build | Builds do nows (four recall questions plus a Spicy) and double-lesson starters as slides, with varied formats, checked answers and a 2-minute sprint timer |
 | worksheet-build | Produces a printable worksheet + answer sheet (Mild/Medium/Spicy + Extra Hot) |
 | test-build | Builds a new student assessment + worked solutions from prior tests in a topic folder |
 | practice-test-build | Builds the revision paper students sit before the real test |
